@@ -1,0 +1,54 @@
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+credentials*.json
+*service-account*.json
+*.json.key
+*.pem
+*.key
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Git and editor files
+.git/
+.vscode/
+.idea/
+
+# Node dependencies (if any)
+node_modules/
+
+# Generated archives
+*.zip
+
+# Output: exclude everything by default
+output/*
+
+# Include required submission deliverables
+!output/beep_support_automation.csv
+!output/beep_support_automation.xlsx
+!output/classified_messages.csv
+!output/cost_report.csv
+!output/execution_report.json
+!output/review_sample.csv
+!output/selected_replies_review.csv
+
+# Keep the output folder
+!output/.gitkeep

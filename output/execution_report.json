@@ -1,0 +1,125 @@
+{
+  "input_profile": {
+    "source_columns": [
+      "message_id",
+      "received_at",
+      "message"
+    ],
+    "id_column": "message_id",
+    "text_column": "message",
+    "row_count": 200,
+    "empty_text_rows": [],
+    "duplicate_text_rows": 11,
+    "very_short_messages(<3 chars)": [],
+    "very_long_messages(>500 chars)": [],
+    "hinglish_share_heuristic": 0.365
+  },
+  "classification_validation": {
+    "input_count": 200,
+    "output_count": 200,
+    "all_ids_present_once": true,
+    "all_intents_valid": true,
+    "note": "Coverage check only; accuracy is NOT measured without ground-truth labels."
+  },
+  "intent_distribution": {
+    "price_question": 34,
+    "job_guarantee_question": 23,
+    "stop_messages": 33,
+    "certificate_not_received": 24,
+    "login_issue": 25,
+    "payment_failed": 19,
+    "refund_request": 26,
+    "course_access": 16
+  },
+  "confidence_distribution": {
+    "high": 200
+  },
+  "low_or_medium_confidence_ids": [],
+  "retry_and_error_log": [
+    "round 1: API error: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "round 1: API error: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "round 2: API error: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  ],
+  "reply_selection_notes": [],
+  "reply_soft_warnings": {
+    "M004": [
+      "Manually reviewed: Hinglish unsubscribe reply matches the customer's language."
+    ],
+    "M007": [
+      "Manually reviewed: Hinglish unsubscribe reply matches the customer's language."
+    ]
+  },
+  "qa_second_opinion": null,
+  "google_sheet_url": "NOT CREATED (no GOOGLE_SERVICE_ACCOUNT_JSON); import the CSV/XLSX manually",
+  "files": [
+    "C:\\Users\\bhoom\\Downloads\\beep-genai-support-automation-gemini\\beep-genai-support-automation\\output\\beep_support_automation.csv",
+    "C:\\Users\\bhoom\\Downloads\\beep-genai-support-automation-gemini\\beep-genai-support-automation\\output\\beep_support_automation.xlsx"
+  ],
+  "cost": {
+    "provider": "Google Gemini API",
+    "model": "gemini-3.5-flash-lite",
+    "free_tier_note": "If this run is covered by an eligible Gemini API free tier, actual billed API cost may be $0; listed paid-tier equivalent is still calculated from usage.",
+    "pricing_per_mtok": {
+      "input_per_mtok": 0.3,
+      "output_per_mtok": 2.5
+    },
+    "pricing_verified_on": "2026-12-09",
+    "pricing_sources": [
+      "https://ai.google.dev/gemini-api/docs/pricing"
+    ],
+    "currency": "USD",
+    "classification": {
+      "requests": 11,
+      "input_tokens": 12952,
+      "output_tokens": 6129,
+      "cache_read": 0,
+      "cache_write": 0,
+      "retry_requests": 5,
+      "retry_input_tokens": 4898,
+      "retry_output_tokens": 1644,
+      "cost_usd": 0.0192081,
+      "messages": 200,
+      "cost_per_message_usd": 9.604049999999999e-05
+    },
+    "reply_generation": {
+      "requests": 2,
+      "input_tokens": 2030,
+      "output_tokens": 550,
+      "cache_read": 0,
+      "cache_write": 0,
+      "cost_usd": 0.001984,
+      "replies": 10,
+      "cost_per_reply_usd": 0.0001984
+    },
+    "projection": {
+      "volume": 1000,
+      "assumed_reply_rate": 0.05,
+      "replies_per_volume": 50.0,
+      "A_classification_only_per_1000_usd": 0.09604049999999999,
+      "B_classification_plus_replies_per_1000_usd": 0.10596049999999999,
+      "formula_A": "(classification_cost_usd / messages_classified) * 1000",
+      "formula_B": "A + (reply_cost_usd / replies_generated) * (1000 * reply_rate)",
+      "caveat": "Reply rate 5% mirrors 10-of-200 in this assignment; it is an illustrative assumption, not Beep's real future reply rate. Cost per message is measured from this run's real token usage, including retries; larger batches or prompt caching would lower it."
+    }
+  },
+  "manual_quality_review": {
+    "reviewed_message_ids": [
+      "M004",
+      "M005",
+      "M007",
+      "M010",
+      "M016",
+      "M020",
+      "M025",
+      "M033",
+      "M039",
+      "M095"
+    ],
+    "corrections": {
+      "M020": "Changed reply to English to match the customer.",
+      "M039": "Changed reply to English to match the customer."
+    },
+    "M016": "Final reply includes the required course-switch offer.",
+    "result": "All 10 final replies manually checked against the source messages and reply policy."
+  }
+}

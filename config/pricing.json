@@ -1,0 +1,27 @@
+{
+  "verified_on": "2026-12-09",
+  "currency": "USD",
+  "note": "Gemini 3.5 Flash-Lite standard text pricing. Free-tier availability is subject to project eligibility and quotas. Paid standard rates: $0.30 input and $2.50 output per million tokens.",
+  "models": {
+    "gemini-2.5-flash": {
+      "display_name": "Gemini 2.5 Flash",
+      "input_per_mtok": 0.3,
+      "output_per_mtok": 2.5,
+      "cache_read_per_mtok": 0.0,
+      "cache_write_per_mtok": 0.0,
+      "source_urls": [
+        "https://ai.google.dev/gemini-api/docs/pricing"
+      ]
+    },
+    "gemini-3.5-flash-lite": {
+      "display_name": "Gemini 3.5 Flash-Lite",
+      "input_per_mtok": 0.3,
+      "output_per_mtok": 2.5,
+      "cache_read_per_mtok": 0.0,
+      "cache_write_per_mtok": 0.0,
+      "source_urls": [
+        "https://ai.google.dev/gemini-api/docs/pricing"
+      ]
+    }
+  }
+}

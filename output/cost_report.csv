@@ -1,0 +1,32 @@
+metric,value
+model,gemini-3.5-flash-lite
+pricing_verified_on,2026-12-09
+input_usd_per_mtok,0.3
+output_usd_per_mtok,2.5
+classification.requests,11
+classification.input_tokens,12952
+classification.output_tokens,6129
+classification.cache_read,0
+classification.cache_write,0
+classification.retry_requests,5
+classification.retry_input_tokens,4898
+classification.retry_output_tokens,1644
+classification.cost_usd,0.0192081
+classification.messages,200
+classification.cost_per_message_usd,9.604049999999999e-05
+reply_generation.requests,2
+reply_generation.input_tokens,2030
+reply_generation.output_tokens,550
+reply_generation.cache_read,0
+reply_generation.cache_write,0
+reply_generation.cost_usd,0.001984
+reply_generation.replies,10
+reply_generation.cost_per_reply_usd,0.0001984
+projection.volume,1000
+projection.assumed_reply_rate,0.05
+projection.replies_per_volume,50.0
+projection.A_classification_only_per_1000_usd,0.09604049999999999
+projection.B_classification_plus_replies_per_1000_usd,0.10596049999999999
+projection.formula_A,(classification_cost_usd / messages_classified) * 1000
+projection.formula_B,A + (reply_cost_usd / replies_generated) * (1000 * reply_rate)
+projection.caveat,"Reply rate 5% mirrors 10-of-200 in this assignment; it is an illustrative assumption, not Beep's real future reply rate. Cost per message is measured from this run's real token usage, including retries; larger batches or prompt caching would lower it."

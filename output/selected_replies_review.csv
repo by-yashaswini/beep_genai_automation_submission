@@ -1,0 +1,11 @@
+﻿message_id,message_text,intent,confidence,review_flag,language_heuristic,draft_reply
+M010,sir paisa kat gaya but course nahi khula asap,payment_failed,high,False,hinglish,"Hello. Agar aapka paisa kat gaya hai aur course nahi khula, toh yeh amount 5-7 working days mein automatically reverse ho jayega. Kripya apna UPI transaction ID share karein."
+M016,Pls reply Please cancel my order and return my money !!,refund_request,high,False,english,"Hello. We offer a full refund within 7 days of purchase if less than 30 percent of the course is watched. Otherwise, no refund is available, but we can offer a course switch. Please share when you bought the course and how much you have watched so we can check."
+M005,"Urgent!! Test pass kiya, certificate kab milega? thanks",certificate_not_received,high,False,hinglish,Hello. Final test pass karne ke 24 hours ke andar certificate issue kar diya jata hai.
+M039,"sir cannot login, says user not found",login_issue,high,False,english,"Hello. Sorry you're having trouble logging in. Please share your registered phone number or email address and the exact error message (or a screenshot), so our support team can investigate."
+M095,sir course khul nahi raha app me pls,course_access,high,False,hinglish,"Hello. Course access mein problem ke liye humein khed hai. Kripya apna registered phone number ya email, aur exact error message ya screenshot share karein, hamari support team ise check karegi."
+M020,Urgent!! is there any discount code,price_question,high,False,english,"Hello. We don't have any discount codes available right now. Each course costs Rs 249, and Data Analytics Pro costs Rs 1,499."
+M033,Bhai internship dilwaoge kya course ke baad,job_guarantee_question,high,False,hinglish,"Hello. Hum job, placement ya internship ki guarantee nahi dete hain. Humare course se aapko naye skills seekhne ko milenge, ek certificate milega aur practice ka mauka milega."
+M004,Please help. mat bhejo message baar baar,stop_messages,high,False,english,Aapko messages se unsubscribe kar diya gaya hai.
+M025,"Hi, is there any discount code pls",price_question,high,False,english,"Hello. There are no discount codes right now. Each course is priced at Rs 249, and Data Analytics Pro is Rs 1,499."
+M007,sir mat bhejo message baar baar asap,stop_messages,high,False,english,Aapko messages se unsubscribe kar diya gaya hai.
