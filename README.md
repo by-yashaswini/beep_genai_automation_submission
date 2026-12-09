@@ -1,45 +1,70 @@
-
 # Pehla Kadam – Support Message Triage & Automation
 
-A Gemini-powered support automation workflow built for the Beep Gen AI Tools & Automation assignment.
+A Gemini-powered support message classification and reply-generation workflow built for the Beep Gen AI Tools & Automation assignment.
 
-The workflow classifies 200 WhatsApp support messages into the 8 intents defined in `data/reply_policy.txt`, generates 10 policy-compliant draft replies, exports the required three-column spreadsheet, and calculates estimated processing costs from actual Gemini token usage.
+The project processes 200 WhatsApp support messages, classifies them into eight predefined intents, generates 10 policy-compliant draft replies, and exports the results in CSV and Excel formats. It also calculates processing costs using Gemini API token usage.
 
-## Project status
+## Links
 
-| Component | Status |
+- **Live application:** [Pehla Kadam – Support Triage](https://pehla-kadam-support-triage.streamlit.app/)
+- **GitHub repository:** [beep_genai_automation_submission](https://github.com/by-yashaswini/beep_genai_automation_submission)
+- **Google Sheet:** [View classified messages and draft replies](https://docs.google.com/spreadsheets/d/1QvWhuSxs561x-WflBZCjRIqoh0nmddpKPVmYHW_VWSA/edit?usp=sharing)
+
+## Project overview
+
+The workflow handles three main tasks:
+
+1. Classifies each of the 200 support messages into one of the eight policy-defined intents.
+2. Generates exactly 10 draft replies, with at least one reply for every intent.
+3. Exports the results and calculates the estimated cost per 1,000 messages.
+
+The application also provides a Streamlit interface for testing individual messages.
+
+## Supported intents
+
+| Intent | Description |
 |---|---|
-| Classification workflow | Completed; live Gemini API run successful |
-| Input validation | Passed: 200 unique messages |
-| Intent coverage | All 8 required intents represented |
-| Draft replies | Exactly 10, manually reviewed against the policy |
-| Output spreadsheet | CSV and XLSX generated and validated |
-| Cost calculation | Calculated from measured API token usage |
-| Streamlit testing interface | Implemented and live-tested |
-| Automated tests | 80 passed |
-| Offline validation | All checks passed |
-| Google Sheet | Created through manual XLSX import |
+| `payment_failed` | Payment completed or deducted, but the course was not unlocked |
+| `refund_request` | Requests for refunds or cancellations |
+| `certificate_not_received` | Certificate-related queries |
+| `login_issue` | Login and account-access problems |
+| `course_access` | Problems accessing course content |
+| `price_question` | Course pricing and discount queries |
+| `job_guarantee_question` | Questions about jobs, internships, or placement guarantees |
+| `stop_messages` | Requests to stop receiving messages |
 
-**Important:** All 200 messages received valid classifications, but actual classification accuracy has not been independently measured because ground-truth labels were not provided.
+## Technology stack
 
-## 1. Project structure
+- **Language:** Python
+- **LLM:** Google Gemini API (`gemini-3.5-flash-lite`)
+- **Interface:** Streamlit
+- **Data processing:** Pandas
+- **Validation and testing:** Pytest
+- **Output:** CSV and XLSX
+
+## Project structure
 
 ```text
 beep_genai_automation_submission/
+│
 ├── app.py
 ├── main.py
 ├── offline_check.py
 ├── make_submission_summary.py
+│
 ├── config/
 │   ├── settings.py
 │   └── pricing.json
+│
 ├── data/
 │   ├── support_messages_200.csv
 │   ├── reply_policy.txt
 │   └── SHA256SUMS.txt
+│
 ├── prompts/
 │   ├── classification_prompt.txt
 │   └── reply_generation_prompt.txt
+│
 ├── src/
 │   ├── classifier.py
 │   ├── cost_calculator.py
@@ -50,6 +75,7 @@ beep_genai_automation_submission/
 │   ├── reply_generator.py
 │   ├── text_utils.py
 │   └── validator.py
+│
 ├── tests/
 ├── output/
 ├── requirements.txt
@@ -58,124 +84,154 @@ beep_genai_automation_submission/
 └── README.md
 ```
 
-## 2. Supported intents
+## Setup
 
-The classifier uses exactly these eight policy-defined labels:
+**Requirements:** Python 3.10 or newer and a Google Gemini API key.
 
-1. `payment_failed`
-2. `refund_request`
-3. `certificate_not_received`
-4. `login_issue`
-5. `course_access`
-6. `price_question`
-7. `job_guarantee_question`
-8. `stop_messages`
+### 1. Clone the repository
 
-## 3. Setup
+```powershell
+git clone https://github.com/by-yashaswini/beep_genai_automation_submission.git
+cd beep_genai_automation_submission
+```
 
-Requirements: Python 3.10 or newer.
-
-### Windows PowerShell
+### 2. Create and activate a virtual environment
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
 ```
 
-Install the optional Streamlit interface dependencies:
+### 3. Install dependencies
 
 ```powershell
+python -m pip install -r requirements.txt
 python -m pip install -r requirements-ui.txt
 ```
 
-### Configure Gemini API
+### 4. Configure the Gemini API key
 
-1. Create an API key at https://aistudio.google.com/app/api-keys
-2. Copy `.env.example` to `.env`.
-3. Add your key:
+Create an API key through [Google AI Studio](https://aistudio.google.com/app/api-keys).
+
+Copy `.env.example` to `.env` and configure:
 
 ```env
 GEMINI_API_KEY=your_api_key_here
+BEEP_MODEL=gemini-3.5-flash-lite
+BEEP_QA_MODEL=gemini-3.5-flash-lite
+BEEP_BATCH_SIZE=25
 ```
 
-The `.env` file is excluded from Git. Never commit API keys or credentials.
+Keep `.env` private. It is excluded from Git.
 
-The default model is `gemini-3.5-flash-lite`. Model and batch-size overrides can be configured through environment variables, subject to the model registry in `config/pricing.json`.
+## Running the workflow
 
-## 4. Run the workflow
-
-Run offline validation:
+### Offline validation
 
 ```powershell
 python offline_check.py
 ```
 
-Run the complete live workflow:
+This checks the input files, intent definitions, prompts, schemas, configuration, and output structure without making API calls.
+
+### Run the complete workflow
 
 ```powershell
 python main.py
 ```
 
-The workflow performs classification, reply generation, validation, export, and cost reporting.
+The workflow:
 
-The classification pipeline processes messages in batches, uses structured JSON output, and retries failed records rather than silently assigning guessed labels.
+1. Loads and validates the input messages.
+2. Processes messages in batches using Gemini.
+3. Validates the returned intent labels.
+4. Retries failed records where necessary.
+5. Selects 10 messages for reply generation.
+6. Generates and validates draft replies against the supplied policy.
+7. Exports the results and calculates token-based costs.
 
-## 5. Output files
+### Run the optional Streamlit interface locally
 
-The `output/` directory contains:
+```powershell
+python -m streamlit run app.py
+```
 
-| File | Purpose |
+The interface lets users enter a support message and view its predicted intent, confidence, detected language, draft reply, word count, policy checks, and token usage.
+
+## Live deployment
+
+The Streamlit application is deployed using **Streamlit Community Cloud**.
+
+**Live URL:** https://pehla-kadam-support-triage.streamlit.app/
+
+Evaluators can open the application and test individual English or Hinglish support messages without setting up the project locally.
+
+Deployment details:
+
+- Hosting: Streamlit Community Cloud
+- Repository: GitHub
+- Application entry point: `app.py`
+- Model: `gemini-3.5-flash-lite`
+- API credentials: Configured through Streamlit Cloud Secrets
+
+The deployed application uses Gemini API calls. Its availability depends on API quota and service availability.
+
+The interface generates draft replies only. It does not send messages to customers.
+
+## Output files
+
+The workflow writes its results to the `output/` directory.
+
+| File | Description |
 |---|---|
 | `beep_support_automation.csv` | Final submission spreadsheet |
 | `beep_support_automation.xlsx` | Excel version of the final spreadsheet |
-| `classified_messages.csv` | Classification details and confidence information |
-| `selected_replies_review.csv` | The 10 selected messages and draft replies |
-| `review_sample.csv` | Messages selected for additional manual review |
+| `classified_messages.csv` | Classification results and confidence information |
+| `selected_replies_review.csv` | The 10 selected messages and their draft replies |
+| `review_sample.csv` | Messages selected for additional review |
 | `cost_report.csv` | Token usage and cost calculations |
-| `execution_report.json` | Execution metrics, validation results, and run details |
+| `execution_report.json` | Execution details, metrics, and validation results |
 
-### Final spreadsheet validation
+### Final output validation
 
-The final submission spreadsheet was checked for:
+The final spreadsheet was checked for:
 
-- Exactly 200 data rows.
-- Exactly 3 columns: `message_id`, `intent`, `draft_reply`.
-- 200 unique message IDs.
-- Only the 8 allowed intent labels.
+- 200 data rows and 200 unique message IDs.
+- Exactly three columns: `message_id`, `intent`, `draft_reply`.
+- Only the eight allowed intent labels.
 - Exactly 10 non-empty draft replies.
 - 190 blank draft-reply cells.
 - At least one draft reply for every intent.
-- All draft replies under 60 words.
+- All replies under 60 words.
 - Matching CSV and XLSX contents.
 
-The output passed these checks.
+All these structural checks passed.
 
-## 6. Reply generation and policy validation
+## Reply generation and policy checks
 
-The workflow generates 10 draft replies, with at least one reply for each intent.
+The 10 selected replies were manually reviewed against the original messages and `data/reply_policy.txt`.
 
-Replies are checked against the supplied policy, including:
+The validation covers:
 
-- Maximum 60 words.
+- Maximum 60 words per reply.
 - No emojis.
 - Polite and relevant wording.
-- Hinglish replies for Hinglish customer messages.
+- Hinglish replies for Hinglish messages.
 - Refund eligibility and course-switch conditions.
 - Certificate timelines.
 - Payment reversal guidance.
 - No unsupported job or placement guarantees.
-- Appropriate handling of unsubscribe requests.
+- Correct handling of unsubscribe requests.
 
-The 10 selected replies were manually reviewed against the source messages and `reply_policy.txt`. Two language mismatches were corrected during review.
+Two language mismatches identified during manual review were corrected in the final output.
 
-The workflow only creates drafts. It does not send messages to customers.
+All replies are drafts and require human review before being sent.
 
-## 7. Cost calculation
+## Cost calculation
 
-The live workflow was executed using Gemini API token-usage metadata.
+The cost calculation uses token counts returned by Gemini API usage metadata.
 
-Configured paid-tier pricing:
+The configured paid-tier pricing is:
 
 | Token type | Price per million tokens |
 |---|---:|
@@ -205,92 +261,61 @@ Configured paid-tier pricing:
 
 ### Estimated cost per 1,000 messages
 
-**A. Classification only**
+**Classification only**
 
 ```text
 ($0.0192081 / 200) × 1,000
 = $0.0960405
 ```
 
-**B. Classification + reply generation**
+**Classification and reply generation**
 
-Assuming a 5% reply-generation rate (10 replies for 200 messages):
+Assuming a 5% reply-generation rate, equivalent to 50 replies per 1,000 messages:
 
 ```text
-Classification cost per 1,000 messages
-+ (cost per reply × 50 replies)
-
-= $0.0960405 + ($0.001984 / 10 × 50)
+$0.0960405 + ($0.001984 / 10 × 50)
 = $0.1059605
 ```
 
-**Estimated total: approximately $0.106 per 1,000 messages.**
+**Estimated cost: approximately $0.106 per 1,000 messages.**
 
-This is a paid-tier equivalent estimate based on the configured pricing and measured token usage. It is not a verified invoice amount. Eligible free-tier usage may have a different actual charge. The 5% reply rate is an assumption based on this assignment's sample, not a measured Beep production rate.
+This is a paid-tier equivalent estimate based on the measured token usage and configured pricing. It is not a verified billing amount. Actual charges may differ depending on free-tier eligibility, usage quotas, pricing changes, and API availability.
 
-## 8. Streamlit testing interface
+The 5% reply-generation rate is an assumption based on the assignment sample, not a measured production rate.
 
-Run:
+## Testing
 
-```powershell
-python -m streamlit run app.py
-```
-
-The interface allows a user to:
-
-1. Enter an individual customer message.
-2. Classify it into one of the 8 intents.
-3. View the confidence and detected language.
-4. Generate a draft reply.
-5. Check the reply's word count and policy validation.
-6. View token usage for the test.
-
-The interface was live-tested with payment, refund, unsubscribe, certificate, and mixed Hinglish messages.
-
-It generates drafts only; no customer messages are sent.
-
-## 9. Automated testing
-
-Run:
+Run the automated test suite:
 
 ```powershell
 python -m pytest -q
 ```
 
-Latest test result:
+**Latest result: 80 passed.**
 
-```text
-80 passed
-```
-
-Offline validation:
+Run offline validation:
 
 ```powershell
 python offline_check.py
 ```
 
-All offline checks passed, including input integrity, unique records, intent definitions, prompt and schema checks, and mocked output validation.
+**Result: All offline checks passed.**
 
-Automated tests and structural validation do not establish real-world classification accuracy.
+The tests cover input validation, intent labels, structured output, API request construction, retries, reply-policy checks, cost calculations, and output generation.
 
-## 10. Google Sheet
+## Limitations
 
-The final XLSX output was manually imported into Google Sheets.
-
-[Open the final Google Sheet](https://docs.google.com/spreadsheets/d/1QvWhuSxs561x-WflBZCjRIqoh0nmddpKPVmYHW_VWSA/edit?usp=sharing)
-
-Before submission, verify that the hiring team has access. If using a public link, set sharing to **Anyone with the link – Viewer**.
-
-## 11. Important limitations
-
-- Classification confidence is not the same as measured accuracy.
-- Ground-truth labels were not supplied, so independent accuracy cannot be reported.
-- The cost projection assumes the configured paid-tier pricing and a 5% reply-generation rate.
+- Ground-truth intent labels were not provided, so independent classification accuracy has not been measured.
+- High confidence does not necessarily mean a classification is correct.
+- Cost projections depend on configured pricing and the assumed reply-generation rate.
 - Google Sheets was created through manual XLSX import; automated service-account publishing was not used.
-- Draft replies require human review before being sent to customers.
+- Draft replies should be reviewed by a human before being sent.
 
-## 12. Submission links
+## Submission
 
-- **GitHub repository:** https://github.com/by-yashaswini/beep_genai_automation_submission
-- **Google Sheet:** https://docs.google.com/spreadsheets/d/1QvWhuSxs561x-WflBZCjRIqoh0nmddpKPVmYHW_VWSA/edit?usp=sharing
+The main deliverables are available through the links below:
+
+- [Live Streamlit application](https://pehla-kadam-support-triage.streamlit.app/)
+- [GitHub source code](https://github.com/by-yashaswini/beep_genai_automation_submission)
+- [Final Google Sheet](https://docs.google.com/spreadsheets/d/1QvWhuSxs561x-WflBZCjRIqoh0nmddpKPVmYHW_VWSA/edit?usp=sharing)
 
