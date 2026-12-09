@@ -8,7 +8,7 @@ _DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 _HINGLISH = {
     "hai", "hain", "nahi", "nahin", "nhi", "mera", "meri", "mere", "mujhe", "mujhko", "kya", "kab",
     "kaise", "kyun", "kyu", "paisa", "paise", "pese", "aap", "aapka", "aapke", "apna", "apni", "karo",
-    "kro", "kiya", "kijiye", "kijiye", "diya", "dijiye", "hua", "hui", "raha", "rahi", "rha", "abhi",
+    "kro", "kar", "pura", "kiya", "kijiye", "diya", "dijiye", "hua", "hui", "abhi",
     "bhi", "chahiye", "chahie", "batao", "bataiye", "milega", "mila", "mili", "aaya", "aya", "gaya",
     "gayi", "gaye", "kat", "kata", "hoga", "hogi", "mai", "mein", "lekin", "aur", "ya", "tha", "thi",
     "ka", "ki", "ke", "ko", "se", "wala", "wali", "band", "bhejo", "bhej", "ho", "hum", "humne",
